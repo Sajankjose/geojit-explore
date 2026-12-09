@@ -1,0 +1,263 @@
+import React, { useState } from "react";
+import type { Module, Block } from "./curriculum";
+import {
+  available,
+  finished,
+  nextIndex,
+  opening,
+  complete,
+  type Employee,
+} from "./store";
+import { art, badge, Icon, Label, Link } from "./ui";
+export function lockReason(p: Employee, m: Module) {
+  const date = opening(p, m);
+  return date > new Date()
+    ? "Opens " +
+        date.toLocaleDateString("en-IN", { day: "numeric", month: "short" }) +
+        " after Day " +
+        (m.day - 1)
+    : "Complete Day " + (m.day - 1) + " to unlock";
+}
+export function ModulePage({ m, p }: { m: Module; p: Employee | null }) {
+  const unlocked = p && available(p, m);
+  const next = p ? nextIndex(p, m) : 0;
+  return (
+    <>
+      <div className="crumb">
+        <Link to="journey">Learning journey</Link> / Day {m.day}
+      </div>
+      <div className="module-banner">
+        <img src={art(m)} alt="" />
+        <div>
+          <Label>Day 0{m.day} · Learning module</Label>
+          <h1>{m.title}</h1>
+          <p>{m.description}</p>
+          <div className="facts">
+            <span>
+              <Icon name="book" />
+              {m.units.length} units
+            </span>
+            <span>
+              <Icon name="bolt" />
+              {m.xp} XP
+            </span>
+          </div>
+        </div>
+      </div>
+      <div className="cols">
+        <section>
+          <Label>Module outline</Label>
+          <h2>Learning units</h2>
+          <div className="unitlist">
+            {m.units.map((u, i) => {
+              const done = p?.done.includes(u.id);
+              const enabled = unlocked && (done || i === next);
+              return (
+                <div className="unitrow" key={u.id}>
+                  <b className={"step " + (done ? "done" : "")}>
+                    {done ? <Icon name="check" /> : i + 1}
+                  </b>
+                  <div>
+                    <strong>{u.title}</strong>
+                    <small>
+                      {done
+                        ? "Completed"
+                        : u.challenge
+                          ? "Sample learning activity"
+                          : "Assessment overview"}
+                    </small>
+                  </div>
+                  {enabled ? (
+                    <Link style="unitopen" to={"unit/" + m.day + "/" + (i + 1)}>
+                      {done ? "Review" : "Open"} <Icon name="right" size={14} />
+                    </Link>
+                  ) : (
+                    <Icon name="lock" size={16} />
+                  )}
+                </div>
+              );
+            })}
+          </div>
+        </section>
+        <aside className="panel badgepanel">
+          <img src={badge(m)} alt="" />
+          <Label>Module badge</Label>
+          <h3>{m.achievement.title}</h3>
+          <p>
+            {p && finished(p, m)
+              ? "You earned this sample badge."
+              : "Complete this module to earn its badge."}
+          </p>
+          {!p ? (
+            <Link to="register" style="primary">
+              Start your journey
+            </Link>
+          ) : !unlocked ? (
+            <small>{lockReason(p, m)}</small>
+          ) : (
+            <Link to={"unit/" + m.day + "/" + (next + 1)} style="primary">
+              {finished(p, m) ? "Review module" : "Continue learning"}
+            </Link>
+          )}
+        </aside>
+      </div>
+    </>
+  );
+}
+function Content({ block }: { block: Block }) {
+  const [step, setStep] = useState(0);
+  if (block.type === "read")
+    return (
+      <section>
+        <Label>{block.heading}</Label>
+        <p className="read">{block.body}</p>
+      </section>
+    );
+  if (block.type === "reveal")
+    return (
+      <details>
+        <summary>{block.heading}</summary>
+        <p>{block.body}</p>
+      </details>
+    );
+  return (
+    <section className="sequence">
+      <h3>{block.heading}</h3>
+      <div className="tabs">
+        {block.items?.map(([t], i) => (
+          <button key={t} aria-pressed={step === i} onClick={() => setStep(i)}>
+            {i + 1}. {t}
+          </button>
+        ))}
+      </div>
+      <p>{block.items?.[step][1]}</p>
+    </section>
+  );
+}
+export function Lesson({
+  m,
+  i,
+  p,
+  onChange,
+}: {
+  m: Module;
+  i: number;
+  p: Employee;
+  onChange: (v: Employee) => void;
+}) {
+  const unit = m.units[i];
+  const [pick, setPick] = useState<number | null>(null);
+  const [note, setNote] = useState("");
+  if (
+    !unit ||
+    !available(p, m) ||
+    (!p.done.includes(unit.id) && nextIndex(p, m) !== i)
+  )
+    return <ModulePage m={m} p={p} />;
+  const done = p.done.includes(unit.id);
+  const q = unit.challenge;
+  function check() {
+    if (!q || pick === null) return;
+    if (pick !== q.answer) {
+      setNote("Try again. Revisit the field notes above.");
+      return;
+    }
+    try {
+      onChange(complete(p, m, i));
+      setNote("Progress saved on this browser.");
+    } catch {
+      setNote(
+        "Progress could not be saved. Please reopen your local profile and retry.",
+      );
+    }
+  }
+  return (
+    <>
+      <div className="crumb">
+        <Link to={"module/" + m.day}>{m.title}</Link> / Unit {i + 1}
+      </div>
+      <div className="lessonlayout">
+        <article className="panel lesson">
+          <Label>
+            Sample content · Day 0{m.day} / Unit {i + 1}
+          </Label>
+          <h1>{unit.title}</h1>
+          {unit.blocks.map((b, k) => (
+            <Content key={k} block={b} />
+          ))}
+          {q && (
+            <section className="question">
+              <Label>Knowledge check</Label>
+              <h3>{q.prompt}</h3>
+              {done ? (
+                <p className="success">
+                  <Icon name="check" /> {q.explanation}
+                </p>
+              ) : (
+                <>
+                  <fieldset>
+                    <legend className="sr">Choose one answer</legend>
+                    {q.options.map((o, k) => (
+                      <label className="choice" key={o}>
+                        <input
+                          type="radio"
+                          name="answer"
+                          checked={pick === k}
+                          onChange={() => {
+                            setPick(k);
+                            setNote("");
+                          }}
+                        />
+                        {o}
+                      </label>
+                    ))}
+                  </fieldset>
+                  <button
+                    disabled={pick === null}
+                    className="primary"
+                    onClick={check}
+                  >
+                    Check answer
+                  </button>
+                </>
+              )}
+            </section>
+          )}
+          <div role="status">{note}</div>
+          {done && (
+            <Link
+              style="primary"
+              to={
+                i + 1 < m.units.length
+                  ? "unit/" + m.day + "/" + (i + 2)
+                  : "module/" + m.day
+              }
+            >
+              {i + 1 < m.units.length ? "Next unit" : "View completed module"}
+            </Link>
+          )}
+          {!q && (
+            <Link to="journey" style="secondary">
+              Back to journey
+            </Link>
+          )}
+        </article>
+        <aside className="panel">
+          <Label>In this module</Label>
+          <h3>{m.title}</h3>
+          <ol className="sideunits">
+            {m.units.map((u, j) => (
+              <li key={u.id}>
+                {p.done.includes(u.id) || j === nextIndex(p, m) ? (
+                  <Link to={"unit/" + m.day + "/" + (j + 1)}>{u.title}</Link>
+                ) : (
+                  u.title
+                )}
+              </li>
+            ))}
+          </ol>
+        </aside>
+      </div>
+    </>
+  );
+}
