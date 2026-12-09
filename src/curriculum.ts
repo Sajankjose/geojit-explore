@@ -5,7 +5,7 @@ export type Challenge = {
   explanation: string;
 };
 export type Block = {
-  type: "read" | "reveal" | "sequence";
+  type: "read" | "reveal" | "sequence" | "reflection" | "archive" | "cards";
   heading: string;
   body: string;
   items?: [string, string][];
@@ -56,65 +56,98 @@ const lesson = (
     },
   };
 };
+export const historySource =
+  "https://www.geojit.com/StaticPdf/Geojit%20investor%20ppt%2002.08.22.pdf#page=4";
+const milestones: [string, string][] = [
+  [
+    "1987 · Kochi",
+    "C. J. George founded the business in Ravipuram, Kochi. This is the starting point of Geojit’s story.",
+  ],
+  [
+    "2000 · Internet trading",
+    "Geojit introduced internet trading. Customers could place trades online.",
+  ],
+  [
+    "2010 · Mobile trading",
+    "Geojit launched FlipMe, bringing trading to mobile phones.",
+  ],
+];
 const first = [
   lesson(
     "1-1",
     "Message from Chairman",
-    "When you listen to a leadership welcome, look for a value, a concrete example and a question you want to take to your manager. This practice activity accompanies the space reserved for the approved Chairman’s message.",
-    "Which note would help you discuss the welcome with your manager?",
-    "A value I heard and a question about how it shows up in my role.",
-    "A guess about what the Chairman would say.",
+    "Imagine a new customer pauses over an unfamiliar term. You could finish the form for them, or pause and explain the term so they can decide. Think about what each response communicates. The approved Chairman’s welcome will appear here when provided.",
+    "Which action helps the customer make their own decision?",
+    "Explain the term in everyday language and invite questions.",
+    "Complete the form on their behalf to avoid a delay.",
     {
-      type: "reveal",
-      heading: "A listening prompt",
-      body: "What would this value look like in a conversation with a colleague?",
+      type: "reflection",
+      heading: "A question for your manager",
+      body: "How would you like your team to demonstrate trust in an everyday customer interaction?",
     },
   ),
   lesson(
     "1-2",
     "Message from MD",
-    "An introductory address can connect individual work with the organisation’s priorities. Use this listening exercise before the approved MD address is added.",
-    "What would make a useful follow-up question?",
-    "How does my team contribute to the priority described?",
-    "Can I assume that every team has the same targets?",
+    "Picture a customer asking for an update after two teams handled a request. They have already explained the issue twice. What could your role contribute to a smoother handover? This is a practice scenario while the approved MD address is pending.",
+    "Which handover would spare the customer another explanation?",
+    "Give the next colleague the relevant context through the approved channel and agree who will follow up.",
+    "Ask the customer to start a new request with the next team.",
+    {
+      type: "reflection",
+      heading: "Connect the scenario to your role",
+      body: "What is one handover you want to understand during your first week? Who could walk you through it?",
+    },
   ),
   lesson(
     "1-3",
     "Purpose statement and vision",
-    "Purpose describes why an organisation exists. Vision describes the future it hopes to create. Practise distinguishing the two before reading the approved Geojit statements.",
-    "Which question is about purpose?",
-    "Why do we exist?",
-    "Where do we want to be in ten years?",
+    "Purpose explains why an organisation exists today. Vision describes a future it is working towards. Open both cards and compare the questions. These are learning examples pending the approved Geojit statements.",
+    "A teammate asks why the organisation exists today. Which statement would you look for?",
+    "Its purpose statement.",
+    "Its vision statement.",
     {
-      type: "reveal",
-      heading: "Turn the field card",
-      body: "Vision asks what future we want to help create.",
+      type: "cards",
+      heading: "Purpose or vision?",
+      body: "Select a card to reveal a practice example.",
+      items: [
+        [
+          "Purpose",
+          "Why do we exist? Example for a fictional library: Give our community access to knowledge.",
+        ],
+        [
+          "Vision",
+          "What future are we working towards? Example for the same library: A town where everyone can learn throughout life.",
+        ],
+      ],
     },
   ),
   lesson(
     "1-4",
     "Company history and photographs",
-    "An archive photograph needs a verified date, place and source. Imagine preparing a caption for an undated team photograph.",
-    "What should you do before publishing your caption?",
-    "Check the date and context with the archive owner.",
-    "Choose a likely date based on clothing.",
+    "Follow Geojit’s story from its Kochi origins to internet and mobile trading. These illustrated archive cards stand in for photographs pending approval.",
+    "Which caption belongs with the FlipMe chapter?",
+    "Mobile trading, 2010.",
+    "Internet trading, 2000.",
+    {
+      type: "archive",
+      heading: "Three chapters from the archive",
+      body: "Choose a chapter to explore its caption.",
+      items: milestones,
+    },
   ),
   lesson(
     "1-5",
     "Major milestones and timeline",
-    "Explore this practice sequence for building a timeline. Each stop describes an editorial step. Approved Geojit dates and milestone photographs will be supplied separately.",
-    "When is a milestone ready to publish?",
-    "After its date, source and significance have been checked.",
-    "As soon as a photograph is available.",
+    "Think about the customer in each chapter. How did the ways of reaching Geojit change as internet and mobile trading became available?",
+    "Which sequence would you use to tell a new colleague the story?",
+    "Kochi origins → internet trading → FlipMe mobile trading.",
+    "Kochi origins → FlipMe mobile trading → internet trading.",
     {
       type: "sequence",
-      heading: "Build a reliable timeline",
-      body: "Explore each step.",
-      items: [
-        ["Collect", "Gather the original record and its source."],
-        ["Verify", "Confirm the date and why the event matters."],
-        ["Connect", "Place the verified event in chronological order."],
-      ],
+      heading: "Explore the milestone timeline",
+      body: "Select a year to read what changed.",
+      items: milestones,
     },
   ),
 ];

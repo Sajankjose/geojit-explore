@@ -1,5 +1,6 @@
 import React, { useState } from "react";
-import type { Module, Block } from "./curriculum";
+import { FieldNotebook } from "./FieldNotebook";
+import { journey, historySource, type Module, type Block } from "./curriculum";
 import {
   available,
   finished,
@@ -88,6 +89,24 @@ export function ModulePage({ m, p }: { m: Module; p: Employee | null }) {
               ? "You earned this sample badge."
               : "Complete this module to earn its badge."}
           </p>
+          {p && m.day === 1 && finished(p, m) && (
+            <div className="day-recap">
+              <strong>Day 1 complete · 200 XP earned</strong>
+              <p>
+                {available(p, journey.modules[1])
+                  ? "Day 2 is ready."
+                  : lockReason(p, journey.modules[1]).split(" after Day")[0] +
+                    " · Day 2"}
+              </p>
+              <Link to="module/2">Explore Day 2</Link>
+              <FieldNotebook
+                p={p}
+                id="day1-takeaway"
+                heading="Your Day 1 takeaway"
+                prompt="What did you learn about Geojit that you could explain to another new joiner?"
+              />
+            </div>
+          )}
           {!p ? (
             <Link to="register" style="primary">
               Start your journey
@@ -104,8 +123,32 @@ export function ModulePage({ m, p }: { m: Module; p: Employee | null }) {
     </>
   );
 }
-function Content({ block }: { block: Block }) {
+function Content({ block, p, id }: { block: Block; p: Employee; id: string }) {
   const [step, setStep] = useState(0);
+  if (block.type === "reflection")
+    return (
+      <FieldNotebook
+        p={p}
+        id={id}
+        heading={block.heading}
+        prompt={block.body}
+      />
+    );
+  if (block.type === "cards")
+    return (
+      <section className="sequence">
+        <h3>{block.heading}</h3>
+        <p>{block.body}</p>
+        <div className="fieldcards">
+          {block.items?.map(([title, answer]) => (
+            <details key={title}>
+              <summary>{title}</summary>
+              <p>{answer}</p>
+            </details>
+          ))}
+        </div>
+      </section>
+    );
   if (block.type === "read")
     return (
       <section>
@@ -123,6 +166,38 @@ function Content({ block }: { block: Block }) {
   return (
     <section className="sequence">
       <h3>{block.heading}</h3>
+      <p>{block.body}</p>
+      {block.type === "archive" && (
+        <div className="archive-plate">
+          <svg
+            viewBox="0 0 200 90"
+            width="200"
+            height="90"
+            aria-hidden="true"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2.8"
+            strokeLinejoin="round"
+          >
+            {
+              [
+                <g>
+                  <path d="M43 76h114M55 73V37l42-22 42 22v36M50 38h95M66 47h12v14H66zM116 47h12v14h-12zM89 73V47h15v26" />
+                </g>,
+                <g>
+                  <rect x="51" y="10" width="98" height="58" rx="5" />
+                  <path d="M60 19h80v38H60zM87 69l-4 8h33l-4-8M70 48l13-10 11 4 18-15 12 4" />
+                </g>,
+                <g>
+                  <rect x="78" y="5" width="46" height="80" rx="7" />
+                  <path d="M83 19h36v49H83zM91 53l8-10 5 6 8-14M96 76h10" />
+                </g>,
+              ][step]
+            }
+          </svg>
+          <small>Illustration · Archive photograph pending</small>
+        </div>
+      )}
       <div className="tabs">
         {block.items?.map(([t], i) => (
           <button key={t} aria-pressed={step === i} onClick={() => setStep(i)}>
@@ -130,7 +205,14 @@ function Content({ block }: { block: Block }) {
           </button>
         ))}
       </div>
-      <p>{block.items?.[step][1]}</p>
+      <p aria-live="polite">{block.items?.[step][1]}</p>
+      {["archive", "sequence"].includes(block.type) && id.startsWith("1-") && (
+        <small>
+          <a href={historySource} target="_blank" rel="noreferrer">
+            Source · Geojit investor presentation, p. 4
+          </a>
+        </small>
+      )}
     </section>
   );
 }
@@ -183,7 +265,7 @@ export function Lesson({
           </Label>
           <h1>{unit.title}</h1>
           {unit.blocks.map((b, k) => (
-            <Content key={k} block={b} />
+            <Content key={k} block={b} p={p} id={unit.id} />
           ))}
           {q && (
             <section className="question">
