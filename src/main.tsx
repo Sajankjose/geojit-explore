@@ -114,8 +114,8 @@ function Home({ p }: { p: Employee | null }) {
         </div>
         <img
           className="heroart"
-          src={asset("art/day1.svg")}
-          alt="An illustrated river winding through the hills at sunrise"
+          src={asset("art/welcome.webp")}
+          alt="Two colleagues greeting each other beside a bicycle"
         />
       </section>
       <Stats />

@@ -104,7 +104,7 @@ export function Registration({
           Five days to find your feet, meet your organisation and discover where
           you can grow.
         </p>
-        <img src={asset("art/day1.svg")} alt="Illustrated hillside trail" />
+        <img src={asset("art/welcome.webp")} alt="Illustration of colleagues meeting on their first day" />
       </div>
       <section className="regform">
         <Label>

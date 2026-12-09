@@ -182,14 +182,33 @@ function Content({ block, p, id }: { block: Block; p: Employee; id: string }) {
             {
               [
                 <g>
+                  <path
+                    d="M55 73V37l42-22 42 22v36Z"
+                    fill="#7de8e3"
+                    stroke="none"
+                  />
                   <path d="M43 76h114M55 73V37l42-22 42 22v36M50 38h95M66 47h12v14H66zM116 47h12v14h-12zM89 73V47h15v26" />
                 </g>,
                 <g>
-                  <rect x="51" y="10" width="98" height="58" rx="5" />
+                  <rect
+                    fill="#81e8db"
+                    x="51"
+                    y="10"
+                    width="98"
+                    height="58"
+                    rx="5"
+                  />
                   <path d="M60 19h80v38H60zM87 69l-4 8h33l-4-8M70 48l13-10 11 4 18-15 12 4" />
                 </g>,
                 <g>
-                  <rect x="78" y="5" width="46" height="80" rx="7" />
+                  <rect
+                    fill="#a1ec85"
+                    x="78"
+                    y="5"
+                    width="46"
+                    height="80"
+                    rx="7"
+                  />
                   <path d="M83 19h36v49H83zM91 53l8-10 5 6 8-14M96 76h10" />
                 </g>,
               ][step]

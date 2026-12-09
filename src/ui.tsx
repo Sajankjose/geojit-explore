@@ -2,7 +2,8 @@ import React from "react";
 import type { Module } from "./curriculum";
 export const asset = (name: string) =>
   (window as Window & { explorerAssets?: Record<string, string> })
-    .explorerAssets?.[name] ?? "./" + name;
+    .explorerAssets?.[name] ??
+  "./" + name + (name.startsWith("art/") ? "?v=2" : "");
 export const art = (m: Module) => asset("art/day" + m.day + ".svg");
 export const badge = (m: Module) => asset("art/badge" + m.day + ".svg");
 const paths: Record<string, React.ReactNode> = {

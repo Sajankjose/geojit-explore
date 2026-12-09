@@ -18,7 +18,7 @@ Every module outline is browsable. Learning units open in sequence. Day 2 onward
 - src/store.ts implements local employee records, progress, module availability and structured events.
 - src/integration.ts defines the future publisher contract and disabled Microsoft 365 adapter state. Stage 1 performs no outbound event delivery. An authenticated backend will own workflow access and delivery.
 - src/Registration.tsx, src/Learning.tsx and src/main.tsx implement the employee screens and hash navigation.
-- public/art contains original illustrated landscapes and badges. public/geojit.webp is the original transparent brand asset.
+- public/art contains the welcome illustration, five module illustrations and achievement badges. public/geojit.webp is the original transparent brand asset.
 
 Production authentication, HR administration, final assessment, certificate issuance, Microsoft integrations belong to later stages.
 
