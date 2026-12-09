@@ -20,4 +20,8 @@ Every module outline is browsable. Learning units open in sequence. Day 2 onward
 - src/Registration.tsx, src/Learning.tsx and src/main.tsx implement the employee screens and hash navigation.
 - public/art contains original illustrated landscapes and badges. public/geojit.webp is the original transparent brand asset.
 
-Production authentication, HR administration, final assessment, certificate issuance, Microsoft integrations and GitHub Pages deployment belong to later stages.
+Production authentication, HR administration, final assessment, certificate issuance, Microsoft integrations belong to later stages.
+
+## GitHub Pages
+
+The live demo uses the root of the main branch. After editing the application, run `npm run build:pages` and commit the generated root index.html, assets, art and logo together. The development HTML is app/index.html.
