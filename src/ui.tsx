@@ -4,7 +4,7 @@ export const asset = (name: string) =>
   (window as Window & { explorerAssets?: Record<string, string> })
     .explorerAssets?.[name] ??
   "./" + name + (name.startsWith("art/") ? "?v=2" : "");
-export const art = (m: Module) => asset("art/day" + m.day + ".svg");
+export const art = (m: Module) => asset("art/module-" + m.day + ".webp");
 export const badge = (m: Module) => asset("art/badge" + m.day + ".svg");
 const paths: Record<string, React.ReactNode> = {
   compass: (
