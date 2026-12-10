@@ -12,6 +12,7 @@ export type Employee = Details & {
   joined: string;
   done: string[];
   events: LearningEvent[];
+  firstAnswerCorrect?: Record<string, boolean>;
 };
 const prefix = "geojit.explorer.v1.";
 const key = (email: string) =>
@@ -80,18 +81,53 @@ export function nextIndex(p: Employee, m: Module) {
   const n = m.units.findIndex((u) => !p.done.includes(u.id));
   return n < 0 ? 0 : n;
 }
-export function complete(p: Employee, m: Module, index: number) {
-  const fresh = find(p.email);
-  if (!fresh)
-    throw Error("Profile unavailable. Please reopen your local profile.");
-  const u = m.units[index];
-  if (fresh.done.includes(u.id)) return fresh;
-  if (!u.challenge || !available(fresh, m) || index !== nextIndex(fresh, m))
-    throw Error("Complete the preceding unit first.");
-  fresh.done.push(u.id);
-  fresh.events.push(event(fresh, "unit.completed", m.id, u.id));
-  if (finished(fresh, m))
-    fresh.events.push(event(fresh, "module.completed", m.id));
-  localStorage.setItem(key(p.email), JSON.stringify(fresh));
-  return fresh;
+// Divide the advertised module total into whole points, including its final assessment slot.
+export function unitXP(m: Module, index: number) {
+  return (
+    Math.floor(m.xp / m.units.length) + Number(index < m.xp % m.units.length)
+  );
+}
+export function moduleXP(p: Employee, m: Module) {
+  return m.units.reduce(
+    (total, unit, i) =>
+      total +
+      (p.done.includes(unit.id) && p.firstAnswerCorrect?.[unit.id] !== false
+        ? unitXP(m, i)
+        : 0),
+    0,
+  );
+}
+export async function submitAnswer(
+  p: Employee,
+  m: Module,
+  index: number,
+  choice: number,
+) {
+  function save() {
+    const fresh = find(p.email);
+    if (!fresh) throw Error("Profile unavailable.");
+    const u = m.units[index];
+    if (
+      !u?.challenge ||
+      !Number.isInteger(choice) ||
+      choice < 0 ||
+      choice >= u.challenge.options.length
+    )
+      throw Error("Choose an available answer.");
+    if (fresh.done.includes(u.id)) return fresh;
+    if (!available(fresh, m) || index !== nextIndex(fresh, m))
+      throw Error("Complete the preceding unit first.");
+    const correct = choice === u.challenge.answer;
+    fresh.firstAnswerCorrect ??= {};
+    fresh.firstAnswerCorrect[u.id] ??= correct;
+    if (correct) {
+      fresh.done.push(u.id);
+      fresh.events.push(event(fresh, "unit.completed", m.id, u.id));
+      if (finished(fresh, m))
+        fresh.events.push(event(fresh, "module.completed", m.id));
+    }
+    localStorage.setItem(key(p.email), JSON.stringify(fresh));
+    return fresh;
+  }
+  return navigator.locks ? navigator.locks.request(key(p.email), save) : save();
 }

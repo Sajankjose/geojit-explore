@@ -1,7 +1,14 @@
 import React, { useEffect, useState } from "react";
 import { createRoot } from "react-dom/client";
 import { journey, type Module } from "./curriculum";
-import { current, logout, available, finished, type Employee } from "./store";
+import {
+  moduleXP,
+  current,
+  logout,
+  available,
+  finished,
+  type Employee,
+} from "./store";
 import { Registration } from "./Registration";
 import { ModulePage, Lesson, lockReason } from "./Learning";
 import { asset, art, badge, Icon, Label, Link } from "./ui";
@@ -181,8 +188,8 @@ function Profile({ p, signout }: { p: Employee; signout: () => void }) {
         <h2>{p.done.length} of 26 units complete</h2>
         <progress max={26} value={p.done.length} />
         <p>
-          {earned.reduce((n, m) => n + m.xp, 0)} XP earned · {earned.length} of
-          5 badges
+          {mods.reduce((n, m) => n + moduleXP(p, m), 0)} XP earned ·{" "}
+          {earned.length} of 5 badges
         </p>
       </div>
       <h2 className="spacetop">Your badges</h2>

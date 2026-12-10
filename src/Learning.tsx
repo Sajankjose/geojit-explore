@@ -6,7 +6,9 @@ import {
   finished,
   nextIndex,
   opening,
-  complete,
+  submitAnswer,
+  unitXP,
+  moduleXP,
   type Employee,
 } from "./store";
 import { art, badge, Icon, Label, Link } from "./ui";
@@ -91,7 +93,9 @@ export function ModulePage({ m, p }: { m: Module; p: Employee | null }) {
           </p>
           {p && m.day === 1 && finished(p, m) && (
             <div className="day-recap">
-              <strong>Day 1 complete · 200 XP earned</strong>
+              <strong>
+                Day 1 complete · {moduleXP(p, m)} / {m.xp} XP earned
+              </strong>
               <p>
                 {available(p, journey.modules[1])
                   ? "Day 2 is ready."
@@ -250,15 +254,16 @@ export function Lesson({
     return <ModulePage m={m} p={p} />;
   const done = p.done.includes(unit.id);
   const q = unit.challenge;
-  function check() {
+  async function check() {
     if (!q || pick === null) return;
-    if (pick !== q.answer) {
-      setNote("Try again. Revisit the field notes above.");
-      return;
-    }
     try {
-      onChange(complete(p, m, i));
-      setNote("Progress saved on this browser.");
+      const updated = await submitAnswer(p, m, i, pick);
+      onChange(updated);
+      setNote(
+        updated.done.includes(unit.id)
+          ? "Progress saved on this browser."
+          : "Incorrect. Review the field notes and try again to complete the unit.",
+      );
     } catch {
       setNote(
         "Progress could not be saved. Please reopen your local profile and retry.",
@@ -293,6 +298,13 @@ export function Lesson({
             <section className="question">
               <Label>Knowledge check</Label>
               <h3>{q.prompt}</h3>
+              <p>
+                {done
+                  ? `Question score: ${p.firstAnswerCorrect?.[unit.id] === false ? 0 : unitXP(m, i)} / ${unitXP(m, i)} XP.`
+                  : p.firstAnswerCorrect?.[unit.id] === false
+                    ? "Score recorded: 0 XP. You can retry to complete this unit."
+                    : `First submitted answer counts for ${unitXP(m, i)} XP. A wrong answer earns 0 XP, including after a retry.`}
+              </p>
               {done ? (
                 <p className="success">
                   <Icon name="check" /> {q.explanation}
