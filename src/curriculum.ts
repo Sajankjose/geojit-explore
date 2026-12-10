@@ -17,6 +17,7 @@ export type Unit = {
   blocks: Block[];
   status: string;
   pending?: string;
+  publicReading?: { label: string; url: string; task: string };
   sources?: [string, string][];
   challenge?: Challenge;
 };

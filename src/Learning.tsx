@@ -281,6 +281,23 @@ export function Lesson({
             {unit.status} · Day 0{m.day} / Unit {i + 1}
           </Label>
           <h1>{unit.title}</h1>
+          {unit.publicReading && (
+            <section className="notebook">
+              <Label>Read on the website</Label>
+              <p>{unit.publicReading.task}</p>
+              <a
+                className="secondary"
+                href={unit.publicReading.url}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {unit.publicReading.label} ↗
+              </a>
+              <small>
+                Opens in a new tab. Return here to answer the knowledge check.
+              </small>
+            </section>
+          )}
           {unit.blocks.map((b, k) => (
             <Content key={k} block={b} p={p} id={unit.id} />
           ))}

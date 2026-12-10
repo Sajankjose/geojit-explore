@@ -9,6 +9,7 @@ import {
   finished,
   type Employee,
 } from "./store";
+import { LeadershipWelcome } from "./LeadershipWelcome";
 import { Registration } from "./Registration";
 import { ModulePage, Lesson, lockReason } from "./Learning";
 import { asset, art, badge, Icon, Label, Link } from "./ui";
@@ -250,7 +251,13 @@ function App() {
   };
   const m = mods.find((x) => x.day === Number(day));
   let view: React.ReactNode;
-  if (page === "register" || page === "return" || (page === "profile" && !p))
+  if (p && (p.welcomeStep === "chairman" || p.welcomeStep === "md"))
+    view = <LeadershipWelcome p={p} onChange={setP} />;
+  else if (
+    page === "register" ||
+    page === "return" ||
+    (page === "profile" && !p)
+  )
     view = (
       <Registration
         key={page}

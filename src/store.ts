@@ -10,6 +10,7 @@ export type Details = {
 export type Employee = Details & {
   id: string;
   joined: string;
+  welcomeStep?: "chairman" | "md" | "complete";
   done: string[];
   events: LearningEvent[];
   firstAnswerCorrect?: Record<string, boolean>;
@@ -58,6 +59,7 @@ export function register(v: Details) {
     email: v.email.trim().toLowerCase(),
     id: crypto.randomUUID(),
     joined: new Date().toISOString(),
+    welcomeStep: "chairman",
     done: [],
     events: [],
   };
@@ -65,6 +67,18 @@ export function register(v: Details) {
   localStorage.setItem(key(p.email), JSON.stringify(p));
   activate(p);
   return p;
+}
+export function advanceWelcome(p: Employee) {
+  const fresh = find(p.email);
+  if (!fresh) throw Error("Profile unavailable.");
+  if (
+    fresh.welcomeStep === p.welcomeStep &&
+    (p.welcomeStep === "chairman" || p.welcomeStep === "md")
+  ) {
+    fresh.welcomeStep = p.welcomeStep === "chairman" ? "md" : "complete";
+    localStorage.setItem(key(p.email), JSON.stringify(fresh));
+  }
+  return fresh;
 }
 export const finished = (p: Employee, m: Module) =>
   m.units.every((u) => p.done.includes(u.id));

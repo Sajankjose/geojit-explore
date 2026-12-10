@@ -2,13 +2,13 @@ import type { Unit } from "./curriculum";
 export const units: Unit[] = [
   {
     id: "1-1",
-    title: "Message from Chairman",
-    status: "Practice placeholder",
+    title: "Your first investor conversation",
+    status: "Workplace scenario",
     blocks: [
       {
         type: "read",
         heading: "Field notes",
-        body: "Practice welcome • Think of one way you could help a new investor feel informed during a first conversation. The approved Chairman’s address is pending.",
+        body: "A first-time investor pauses over an unfamiliar term on a form. Think about how you would explain the next step and give them time to decide.",
       },
       {
         type: "reflection",
@@ -16,7 +16,6 @@ export const units: Unit[] = [
         body: "What would that look like in your role?",
       },
     ],
-    pending: "Chairman’s approved welcome pending.",
     challenge: {
       prompt: "Which action would help an investor feel informed?",
       options: [
@@ -29,13 +28,13 @@ export const units: Unit[] = [
   },
   {
     id: "1-2",
-    title: "Message from MD",
-    status: "Partial content",
+    title: "Working together",
+    status: "Workplace scenario",
     blocks: [
       {
         type: "read",
         heading: "Field notes",
-        body: "The handbook welcome is an archival letter signed by C. J. George in his then role as Managing Director. Geojit’s company overview now lists him as Executive Chairman and Jones George as Managing Director of Geojit Financial Services Limited. The current MD welcome is pending.",
+        body: "Imagine taking over a customer request from another colleague. Find out what has already been discussed, agree who will follow up and make the next step clear to the customer.",
       },
       {
         type: "reflection",
@@ -43,17 +42,14 @@ export const units: Unit[] = [
         body: "How could a colleague help you settle into your role?",
       },
     ],
-    pending: "Current MD welcome pending.",
-    sources: [["Company overview", "https://beta.geojit.com/company-overview"]],
     challenge: {
-      prompt: "How should the older welcome be attributed?",
+      prompt: "What would make a handover easier for the customer?",
       options: [
-        "Present an archive letter as a newly issued address.",
-        "As a historical message signed by C. J. George, then Managing Director.",
+        "Ask the customer to explain everything again.",
+        "Confirm the context and agree who will follow up.",
       ],
       answer: 1,
-      explanation:
-        "As a historical message signed by C. J. George, then Managing Director.",
+      explanation: "Confirm the context and agree who will follow up.",
     },
   },
   {
@@ -159,19 +155,14 @@ export const units: Unit[] = [
   {
     id: "2-1",
     title: "PAN India presence",
-    status: "Partial content",
-    blocks: [
-      {
-        type: "read",
-        heading: "Field notes",
-        body: "Start with the official branch locator. Select India, choose the state and then the branch location. Open the listing to find details for that office. The history card shows where Geojit began; the locator is the reference for where to find an office today.",
-      },
-    ],
+    status: "Public reading",
+    blocks: [],
     pending: "Regional map data pending confirmation.",
-    sources: [
-      ["Geojit website", "https://beta.geojit.com/"],
-      ["Find a branch", "https://branch.geojit.com/"],
-    ],
+    publicReading: {
+      label: "Open the Geojit branch locator",
+      url: "https://branch.geojit.com/",
+      task: "Find a branch in a city of your choice. Open its listing and identify where you would check the office details before a visit.",
+    },
     challenge: {
       prompt: "Where would you confirm the details of a branch today?",
       options: [
@@ -258,32 +249,14 @@ export const units: Unit[] = [
   {
     id: "2-5",
     title: "Customer and internal digital platforms",
-    status: "Partial content",
-    blocks: [
-      {
-        type: "read",
-        heading: "Field notes",
-        body: "Flip supports trading. FundsGenie helps customers explore and invest in mutual funds. Smartfolios offers curated stock baskets. MyGeojit supports account services and investment information.",
-      },
-      {
-        type: "cards",
-        heading: "Find a platform",
-        body: "Select the customer’s task.",
-        items: [
-          ["Trading", "Flip"],
-          ["Mutual funds", "FundsGenie"],
-          ["Account services", "MyGeojit"],
-          ["Stock baskets", "Smartfolios"],
-        ],
-      },
-    ],
+    status: "Public reading",
+    blocks: [],
     pending: "Employee platform access guide pending.",
-    sources: [
-      [
-        "Platform guide",
-        "https://support.geojit.com/support/solutions/articles/89000007077-what-are-the-trading-and-investment-platforms-offered-by-geojit",
-      ],
-    ],
+    publicReading: {
+      label: "Read the Geojit platform guide",
+      url: "https://support.geojit.com/support/solutions/articles/89000007077-what-are-the-trading-and-investment-platforms-offered-by-geojit",
+      task: "Look up Flip, FundsGenie and MyGeojit. Find the platform you would open for a trade, a mutual fund investment and an account statement.",
+    },
     challenge: {
       prompt:
         "Which platforms support trading, mutual fund investing and account services respectively?",
