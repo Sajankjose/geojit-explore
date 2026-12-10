@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { FieldNotebook } from "./FieldNotebook";
-import { journey, historySource, type Module, type Block } from "./curriculum";
+import { journey, type Module, type Block } from "./curriculum";
 import {
   available,
   finished,
@@ -64,7 +64,7 @@ export function ModulePage({ m, p }: { m: Module; p: Employee | null }) {
                       {done
                         ? "Completed"
                         : u.challenge
-                          ? "Sample learning activity"
+                          ? u.status
                           : "Assessment overview"}
                     </small>
                   </div>
@@ -225,13 +225,6 @@ function Content({ block, p, id }: { block: Block; p: Employee; id: string }) {
         ))}
       </div>
       <p aria-live="polite">{block.items?.[step][1]}</p>
-      {["archive", "sequence"].includes(block.type) && id.startsWith("1-") && (
-        <small>
-          <a href={historySource} target="_blank" rel="noreferrer">
-            Source · Geojit investor presentation, p. 4
-          </a>
-        </small>
-      )}
     </section>
   );
 }
@@ -280,12 +273,22 @@ export function Lesson({
       <div className="lessonlayout">
         <article className="panel lesson">
           <Label>
-            Sample content · Day 0{m.day} / Unit {i + 1}
+            {unit.status} · Day 0{m.day} / Unit {i + 1}
           </Label>
           <h1>{unit.title}</h1>
           {unit.blocks.map((b, k) => (
             <Content key={k} block={b} p={p} id={unit.id} />
           ))}
+          {unit.pending && <p className="content-note">{unit.pending}</p>}
+          {unit.sources && (
+            <div className="references">
+              {unit.sources.map(([name, url]) => (
+                <a key={url} href={url} target="_blank" rel="noreferrer">
+                  {name} ↗
+                </a>
+              ))}
+            </div>
+          )}
           {q && (
             <section className="question">
               <Label>Knowledge check</Label>

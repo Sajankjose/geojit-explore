@@ -974,3 +974,22 @@ progress {
   border-top: 1px solid var(--line);
   padding-top: 16px;
 }
+
+.lesson .read {
+  white-space: pre-line;
+}
+.content-note {
+  border-left: 3px solid #e5aa31;
+  padding: 9px 13px;
+  background: #fff8df;
+}
+.references {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  font-size: 0.9rem;
+}
+.references a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
